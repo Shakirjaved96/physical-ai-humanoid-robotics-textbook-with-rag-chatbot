@@ -45,7 +45,7 @@ export default function AskAIButton() {
 
     // Backend API call
     try {
-      const response = await fetch('http://localhost:8000/query', {
+      const response = await fetch('/api/query', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ query: `${selectedText}\n\n${query}` }),
