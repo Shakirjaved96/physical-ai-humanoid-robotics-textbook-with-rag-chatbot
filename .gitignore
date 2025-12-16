@@ -1,0 +1,36 @@
+# Gitignore for Physical AI & Humanoid Robotics Textbook
+
+# Node.js / Docusaurus
+node_modules/
+dist/
+build/
+.docusaurus/
+.cache/
+
+# Python / FastAPI
+__pycache__/
+*.pyc
+.venv/
+venv/
+.Python/
+.ipynb_checkpoints/
+
+# Environment variables
+.env
+.env.development.local
+.env.test.local
+.env.production.local
+.env.local
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# OS generated files
+.DS_Store
+Thumbs.db
+
+# VSCode
+.vscode/

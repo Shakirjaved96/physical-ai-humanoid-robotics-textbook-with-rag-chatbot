@@ -1,0 +1,6 @@
+# ESLint ignore file
+node_modules/
+build/
+dist/
+.docusaurus/
+.cache/

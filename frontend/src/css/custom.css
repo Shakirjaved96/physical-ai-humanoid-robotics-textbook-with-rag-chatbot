@@ -1,0 +1,68 @@
+/**
+ * Any CSS included here will be global. The classic template
+ * bundles Infima by default. Infima is a CSS framework designed to
+ * work well for content-centric websites.
+ */
+
+/* You can override the default Infima variables here. */
+:root {
+  --ifm-color-primary: #8844ee;
+  --ifm-color-primary-dark: #7022e3;
+  --ifm-color-primary-darker: #6611e0;
+  --ifm-color-primary-darkest: #5500d4;
+  --ifm-color-primary-light: #a066f9;
+  --ifm-color-primary-lighter: #a977fa;
+  --ifm-color-primary-lightest: #c199ff;
+
+  --ifm-background-color: #121212;
+  --ifm-background-surface-color: #1e1e1e;
+
+  --ifm-font-color-base: #ffffff;
+
+  --ifm-code-font-size: 95%;
+  --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.3);
+}
+
+html[data-theme='dark'] {
+  --ifm-background-color: #121212;
+  --ifm-background-surface-color: #1e1e1e;
+  --ifm-font-color-base: #ffffff;
+}
+
+.footer {
+  --ifm-footer-background-color: #0c0c0c;
+}
+
+.navbar {
+  --ifm-navbar-background-color: #0c0c0c;
+}
+
+.menu {
+  --ifm-menu-color-background-active: #8844ee;
+}
+
+body {
+  color: #ffffff; /* Ensures default text is white */
+}
+
+a {
+  color: var(--ifm-color-primary); /* Uses the primary color for links */
+}
+
+h1, h2, h3, h4, h5, h6 {
+  color: #ffffff; /* Ensures headings are white */
+}
+
+/* Sidebar active link */
+.menu__link--active {
+  background-color: var(--ifm-background-surface-color) !important; /* A slightly lighter background for the active link */
+  border-left: 3px solid var(--ifm-color-primary) !important; /* A left border to highlight the active link */
+  color: var(--ifm-color-primary) !important; /* Make the text color of the active link the primary color */
+}
+
+/* Sidebar link hover effect */
+.menu__link:hover {
+  background-color: var(--ifm-background-surface-color);
+}
+
+
