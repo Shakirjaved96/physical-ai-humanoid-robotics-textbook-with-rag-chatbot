@@ -1,19 +1,20 @@
+import os
 from qdrant_client import QdrantClient
 
-# Initialize the Qdrant client.
-# For local development, we can use an in-memory instance.
-# For production, you might want to use a Qdrant server or Qdrant Cloud.
-# client = QdrantClient(host="localhost", port=6333)
-# client = QdrantClient(url="<your-qdrant-url>", api_key="<your-qdrant-api-key>")
-client = QdrantClient(":memory:")
+# Configure Qdrant client connection via environment variables.
+# QDRANT_URL: The URL of the Qdrant service (e.g., "http://localhost:6333").
+# QDRANT_API_KEY: API key for Qdrant Cloud or server with API key enabled.
+# If QDRANT_URL is not set, an in-memory client will be used.
 
-# You can also create a collection here if it doesn't exist.
-# The embedding model will determine the vector size.
-# We will use a sentence-transformer model which has a dimension of 384.
-# client.recreate_collection(
-#     collection_name="physical_ai_robotics_essentials",
-#     vector_size=384,
-# )
+QDRANT_URL = os.environ.get("QDRANT_URL")
+QDRANT_API_KEY = os.environ.get("QDRANT_API_KEY")
+
+if QDRANT_URL:
+    client = QdrantClient(url=QDRANT_URL, api_key=QDRANT_API_KEY)
+    print(f"Connecting to Qdrant at: {QDRANT_URL}")
+else:
+    client = QdrantClient(":memory:")
+    print("Using in-memory Qdrant client.")
 
 def get_qdrant_client():
     """

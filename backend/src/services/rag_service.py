@@ -2,7 +2,7 @@ import os
 from openai import OpenAI
 from qdrant_client import models
 from .qdrant_client import get_qdrant_client
-from .embedding_service import generate_embedding
+from .embedding_service import generate_embedding, get_embedding_dimension
 
 # Initialize the OpenAI client
 # IMPORTANT: Ensure the OPENAI_API_KEY environment variable is set.
@@ -23,9 +23,10 @@ def setup_qdrant():
     try:
         qdrant_client.get_collection(collection_name=COLLECTION_NAME)
     except Exception:
+        vector_size = get_embedding_dimension() # Get vector size dynamically
         qdrant_client.recreate_collection(
             collection_name=COLLECTION_NAME,
-            vectors_config=models.VectorParams(size=384, distance=models.Distance.COSINE),
+            vectors_config=models.VectorParams(size=vector_size, distance=models.Distance.COSINE),
         )
 
 def search_documents(query: str, top_k: int = 3):
@@ -71,3 +72,22 @@ def rag_pipeline(query: str):
     context = search_documents(query)
     response = generate_response(query, context)
     return response
+
+def chunk_text(text: str, chunk_size: int = 500, chunk_overlap: int = 50) -> list[str]:
+    """
+    Splits a given text into smaller, overlapping chunks.
+    A simple character-based chunking strategy.
+    """
+    if chunk_size <= chunk_overlap:
+        raise ValueError("chunk_size must be greater than chunk_overlap")
+
+    chunks = []
+    start = 0
+    while start < len(text):
+        end = start + chunk_size
+        chunk = text[start:end]
+        chunks.append(chunk)
+        if end >= len(text):
+            break
+        start += (chunk_size - chunk_overlap)
+    return chunks
