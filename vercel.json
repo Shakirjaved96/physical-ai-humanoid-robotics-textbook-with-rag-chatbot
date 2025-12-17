@@ -1,18 +1,18 @@
 {
-  "version": 2,
-  "builds": [
+  "buildCommand": "npm run build --prefix frontend",
+  "outputDirectory": "frontend/build",
+  "rewrites": [
     {
-      "src": "frontend/package.json",
-      "use": "@vercel/static-build",
-      "config": {
-        "distDir": "build"
-      }
-    },
-    {
-      "src": "backend/src/main.py",
-      "use": "@vercel/python"
+      "source": "/api/(.*)",
+      "destination": "/api"
     }
   ],
+  "functions": {
+    "backend/src/main.py": {
+      "runtime": "python3.9",
+      "handler": "main.app"
+    }
+  },
   "routes": [
     {
       "src": "/api/(.*)",
