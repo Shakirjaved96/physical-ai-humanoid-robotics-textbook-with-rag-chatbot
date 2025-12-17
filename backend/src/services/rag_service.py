@@ -5,9 +5,12 @@ from .qdrant_client import get_qdrant_client
 from .embedding_service import generate_embedding
 
 # Initialize the OpenAI client
-# IMPORTANT: Replace "YOUR_API_KEY" with your actual OpenAI API key.
-# You can also set the OPENAI_API_KEY environment variable.
-openai_client = OpenAI(api_key=os.environ.get("OPENAI_API_KEY", "YOUR_API_KEY"))
+# IMPORTANT: Ensure the OPENAI_API_KEY environment variable is set.
+# Example: export OPENAI_API_KEY='your_api_key_here'
+openai_api_key = os.environ.get("OPENAI_API_KEY")
+if not openai_api_key:
+    raise ValueError("OPENAI_API_KEY environment variable not set.")
+openai_client = OpenAI(api_key=openai_api_key)
 
 qdrant_client = get_qdrant_client()
 
@@ -41,12 +44,16 @@ def generate_response(query: str, context: list[str]):
     """
     Generates a response using the OpenAI API.
     """
-    prompt = f"Answer the following question based on the provided context:\n\n"
-    prompt += "Context:\n"
-    for doc in context:
-        prompt += f"- {doc}\n"
-    prompt += f"\nQuestion: {query}\n"
-    prompt += "Answer:"
+    context_str = "\n".join([f"- {doc}" for doc in context]) if context else "No specific context was found."
+
+    prompt = (
+        f"You are a helpful assistant that answers questions based on the provided context. "
+        f"If the answer cannot be found in the context, truthfully state that you don't know or that the information is not available in the provided context. "
+        f"Keep your answers concise and to the point.\n\n"
+        f"Context:\n{context_str}\n\n"
+        f"Question: {query}\n"
+        f"Answer:"
+    )
 
     response = openai_client.chat.completions.create(
         model="gpt-3.5-turbo",  # You can choose a different model here
@@ -61,7 +68,6 @@ def rag_pipeline(query: str):
     """
     Orchestrates the RAG pipeline.
     """
-    setup_qdrant()
     context = search_documents(query)
     response = generate_response(query, context)
     return response
