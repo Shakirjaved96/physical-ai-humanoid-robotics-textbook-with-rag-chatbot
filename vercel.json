@@ -1,12 +1,6 @@
 {
   "buildCommand": "npm run build --prefix frontend",
   "outputDirectory": "frontend/build",
-  "rewrites": [
-    {
-      "source": "/api/(.*)",
-      "destination": "/api"
-    }
-  ],
   "functions": {
     "backend/src/main.py": {
       "runtime": "python3.9",
@@ -20,7 +14,7 @@
     },
     {
       "src": "/(.*)",
-      "dest": "frontend/$1"
+      "dest": "/$1"
     }
   ]
 }
